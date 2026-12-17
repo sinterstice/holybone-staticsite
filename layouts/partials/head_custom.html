@@ -1,0 +1,17 @@
+{{ $sass := resources.Get "sass/main.scss" | toCSS (dict
+    "enableSourceMap" hugo.IsDevelopment
+    "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
+    "transpiler" (cond hugo.IsDevelopment "dartsass" "libsass")
+) | resources.Minify }}
+
+<link rel="stylesheet" href="{{ "css/style.css" | relURL }}" />
+<link rel="stylesheet" href="{{ "css/fonts.css" | relURL }}" />
+<link rel="stylesheet" href="{{ $sass.Permalink }}">
+
+{{ $js := resources.Get "js/main.js" | js.Build }} 
+<script src="{{ $js.RelPermalink }}" defer></script>
+
+{{ if .Page.Param "has_gallery" }}
+<link rel="stylesheet" href="{{ "photoswipe/photoswipe.css" | relURL }}" />
+{{ end }}
+

@@ -1,0 +1,271 @@
+$c-cyan: #00ffff;
+
+.white-rabbit-club {
+    padding: 0;
+    margin: 0;
+    position: relative;
+    background: #222;
+}
+
+.scene-set {
+    box-sizing: content-box;
+    background: white;
+    position: relative;
+    width: 1024px;
+    height: 768px;
+    perspective: 500px;
+    perspective-origin: top;
+    border: 10px solid #0f0f0f;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 5px auto;
+
+    a:hover .scene-clickable {
+        filter: drop-shadow(0 0 8px $c-cyan);
+    }
+}
+
+.scene-clickable {
+    transition: filter 0.2s ease-out;
+}
+
+.scene-floor {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -25%;
+    right: -25%;
+    background: url('/wrc/floor.jpg');
+    background-size: 300px;
+    transform: rotateX(110deg);
+    z-index: -1;
+}
+
+.scene-back-wall {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -50%;
+    height: 100%;
+    background: url('/wrc/curtain.jpg') repeat-x;
+    background-size: auto 100%;
+    z-index: 1;
+    transition: top 5s ease-in;
+    box-shadow: 2px 0 4px #000;
+}
+
+.scene-marquee {
+    position: absolute;
+    top: 38px;
+    left: 20%;
+    width: 362px;
+    z-index: 2;
+    background: #2f2f2f;
+    padding: 20px 20px 12px 12px;
+    border: 4px ridge $c-cyan;
+    transition: left 5s 2s ease-out;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.5);
+
+    h1 {
+        font-family: "Pinyon Script", cursive;
+        font-size: 2.5rem;
+        color: white;
+        margin: 0;
+        text-align: center;
+        line-height: 1;
+    }
+}
+
+@keyframes marquee-blink {
+    0%, 100% {
+        box-shadow: 0px 0px 2px 2px #faeb87 inset;
+        background-color: #faf4cf;
+    }
+
+    50% {
+        background-color: #aaa;
+        box-shadow: none;
+    }
+}
+
+.scene-marquee-bulb {
+    position: absolute;
+    height:10px;
+    width:10px;
+    overflow:hidden;
+    background-color: #aaa;
+    border-radius:100%;
+    animation: marquee-blink 2s ease;
+    animation-iteration-count: infinite;
+    animation-timing-function: steps(1);
+
+    &:nth-of-type(2n) {
+        animation-delay: 1s;
+    }
+
+    &.scene-marquee-bulb--lit {
+        box-shadow: 0px 0px 2px 2px #faeb87 inset;
+        background-color:#faf4cf;
+    }
+
+    @for $i from 1 through 20 {
+      &:nth-of-type(#{$i}) {
+        top: 2px;
+        left: #{2px + (20px * ($i - 1))}; 
+      }
+    }
+
+    @for $i from 21 through 40 {
+      &:nth-of-type(#{$i}) {
+        bottom: 2px;
+        left: #{2px + (20px * ($i - 21))}; 
+      }
+    }
+
+    @for $i from 41 through 43 {
+      &:nth-of-type(#{$i}) {
+        left: 2px;
+        top: #{2px + (20px * ($i - 41))}; 
+      }
+    }
+
+    @for $i from 44 through 46 {
+      &:nth-of-type(#{$i}) {
+        right: 2px;
+        top: #{2px + (20px * ($i - 44))}; 
+      }
+    }
+}
+
+.scene-sofa {
+    position: absolute;
+    top: 45%;
+    left: 13%;
+    width: 250px;
+    height: 167px;
+    z-index: 2;
+    transition: left 5s 2s ease-out;
+}
+
+.scene-lamp {
+    position: absolute;
+    top: 20%;
+    left: 5%;
+    width: 80px;
+    height: 250px;
+    z-index: 1;
+    transition: left 5s 4s ease-out;
+}
+
+.scene-statue {
+    position: absolute;
+    top: 40%;
+    right: 12%;
+    width: 123px;
+    height: 250px;
+    z-index: 1;
+    transition: right 5s 2s ease-out;
+}
+
+.scene-logo {
+    position: absolute;
+    top: 52%;
+    right: 15%;
+    width: 300px;
+    height: 300px;
+    z-index: 0;
+    transform: translateX(-50%);
+}
+
+.enter-site {
+    font-family: "Pinyon Script", cursive;
+    position: absolute;
+    left: 50%;
+    top: -4rem;
+    transform: translateY(-50%) translateX(-50%);
+    z-index: 999;
+    font-size: 4rem;
+    padding: 12px;
+    transition: top 4s 1s ease-in;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.5);
+    background: $c-cyan;
+    border-width: 8px;
+    color: black;
+}
+
+.scene-frame {
+    position: absolute;
+    top: 21%;
+    right: 28%;
+    width: 229px;
+    height: 140px;
+    z-index: 1;
+    transition: top 5s 1s ease-out;
+    background: url('/wrc/frame.gif') no-repeat center;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.5);
+    background-size: 100% 100%;
+    box-sizing: border-box;
+    
+    span {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translateX(-50%) translateY(-50%);
+        text-align: center;
+        display: inline-block;
+        width: 100%;
+    }
+}
+
+@keyframes orbit {
+  from {
+    /* 100px is the radius of the circle */
+    transform: rotate(0deg) translateX(10px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(10px) rotate(-360deg);
+  }
+}
+
+.tooltip {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 25%;
+    animation: orbit 10s linear infinite;
+    z-index: 4;
+    text-align: center;
+    background: $c-cyan;
+    color: black;
+}
+
+.white-rabbit-club--paused {
+    .enter-site {
+        top: 50%;
+    }
+
+    .scene-back-wall {
+        top: 0;
+    }
+
+    .scene-marquee {
+        left: -450px;
+    }
+
+    .scene-sofa {
+        left: -300px;
+    }
+
+    .scene-lamp {
+        left: -85px;
+    }
+
+    .scene-statue {
+        right: -130px;
+    }
+
+    .scene-frame {
+        top: -350px;
+    }
+}
